@@ -1,0 +1,218 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Microsoft JhengHei", "Noto Serif TC", serif;
+    color: #f5e8d0;
+    text-align: center;
+
+    /* 水墨山水背景 */
+    background:
+        linear-gradient(
+            rgba(20, 19, 20, 0.28),
+            rgba(20, 19, 20, 0.42)
+        ),
+        url("landscape.jpg") center center / cover fixed,
+        linear-gradient(135deg, #353a3d, #b5a99a);
+
+    background-color: #33302d;
+}
+
+header {
+    padding: 25px 12px 18px;
+    background: rgba(28, 26, 25, 0.84);
+    border-bottom: 1px solid #b58b53;
+    backdrop-filter: blur(8px);
+}
+
+header h1 {
+    margin: 0;
+    color: #f2d5a0;
+    font-size: 42px;
+    letter-spacing: 8px;
+    text-shadow: 0 2px 8px #000;
+}
+
+header p {
+    color: #e0c69d;
+    letter-spacing: 3px;
+}
+
+main {
+    width: min(100%, 900px);
+    margin: auto;
+    padding: 25px 12px 40px;
+}
+
+.game-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 16px;
+    background: rgba(35, 31, 28, 0.88);
+    border: 1px solid #a77d48;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #0005;
+}
+
+.game-info p {
+    margin: 5px;
+}
+
+select, button {
+    padding: 11px 18px;
+    border: 1px solid #b58b53;
+    border-radius: 7px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+select {
+    color: #f5e8d0;
+    background: #302c29;
+}
+
+button {
+    margin: 5px;
+    color: #fff0d2;
+    background: linear-gradient(135deg, #987044, #684725);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+#status {
+    margin: 18px auto;
+    padding: 12px;
+    max-width: 500px;
+    color: #f5d394;
+    background: rgba(35, 31, 28, 0.88);
+    border: 1px solid #a77d48;
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* 木質棋盤 */
+#board {
+    position: relative;
+    width: min(88vw, 620px);
+    aspect-ratio: 1 / 1;
+    margin: 25px auto;
+
+    border: 10px solid #714525;
+    border-radius: 7px;
+
+    background-color: #d9ad70;
+
+    /* 15條橫線與15條直線 */
+    background-image:
+        linear-gradient(
+            to right,
+            #76502d 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            #76502d 1px,
+            transparent 1px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 238, 197, 0.08) 0px,
+            rgba(255, 238, 197, 0.08) 2px,
+            rgba(120, 75, 30, 0.04) 4px,
+            transparent 8px
+        );
+
+    background-size:
+        calc(100% / 14) 100%,
+        100% calc(100% / 14),
+        100% 100%;
+
+    background-repeat: repeat, repeat, no-repeat;
+    background-origin: padding-box;
+    background-clip: padding-box;
+
+    box-shadow:
+        0 12px 35px #0008,
+        inset 0 0 12px rgba(90, 50, 20, 0.25);
+}
+
+/* 交叉點 */
+.cell {
+    position: absolute;
+    width: calc(100% / 14);
+    height: calc(100% / 14);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 1;
+}
+
+/* 棋子 */
+.stone {
+    position: absolute;
+    z-index: 2;
+    width: 82%;
+    height: 82%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    box-shadow: 2px 3px 5px #0007;
+    pointer-events: none;
+}
+
+.black {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #777,
+        #080808 75%
+    );
+}
+
+.white {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fff,
+        #c9cdd2 80%
+    );
+    border: 1px solid #999;
+}
+
+footer {
+    padding: 18px;
+    color: #ead8b8;
+    background: rgba(25, 23, 22, 0.8);
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+        letter-spacing: 5px;
+    }
+
+    main {
+        padding: 15px 5px 30px;
+    }
+
+    #board {
+        width: 94vw;
+        border-width: 7px;
+    }
+
+    .game-info {
+        gap: 7px;
+    }
+}

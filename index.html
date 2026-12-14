@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋｜Gomoku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>♟ 五子棋 Gomoku</h1>
+        <p>挑戰你的棋藝，與 AI 一決勝負！</p>
+    </header>
+
+    <main>
+        <section class="game-info">
+            <h2>人機對戰</h2>
+            <p>你使用黑棋，電腦使用白棋。</p>
+
+            <label for="difficulty">AI 難度：</label>
+            <select id="difficulty">
+                <option value="easy">簡單</option>
+                <option value="medium">中等</option>
+                <option value="hard">困難</option>
+            </select>
+
+            <p id="status">輪到你下棋！</p>
+        </section>
+
+        <div id="board"></div>
+
+        <button id="restart">重新開始</button>
+    </main>
+
+    <footer>
+        <p>Gomoku Website © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
